@@ -1,0 +1,55 @@
+{
+  "name": "open-video-show",
+  "version": "0.1.0",
+  "description": "Phase-driven interactive HTML/SVG animation studio and deterministic frame-by-frame MP4 exporter",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "open-video-show": "./bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src/",
+    "bin/",
+    "examples/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "scripts": {
+    "render": "node bin/cli.js",
+    "build:examples": "node scripts/build-examples.mjs",
+    "smoke": "node test/smoke.mjs",
+    "bench": "node test/smoke.mjs --bench"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "playwright": "^1.65.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.0.1-rc.1"
+  },
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "svg",
+    "html-to-video",
+    "frame-by-frame",
+    "phase-driven",
+    "mp4",
+    "ffmpeg",
+    "playwright",
+    "dsh-plugin",
+    "deepseek-harness"
+  ]
+}

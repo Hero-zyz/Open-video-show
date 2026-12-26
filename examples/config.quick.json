@@ -1,0 +1,12 @@
+{
+  "scene": "pelican-ride",
+  "width": 900,
+  "height": 520,
+  "fps": 12,
+  "totalFrames": 24,
+  "loopCycles": 1,
+  "speed": 1,
+  "crf": 22,
+  "preset": "ultrafast",
+  "logLevel": "info"
+}

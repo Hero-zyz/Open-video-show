@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open-video-show · 鹈鹕骑自行车</title>
+<style>
+  :root { --bg: #f4f1ea; --line: #e2ded4; --ink: #2b3a3f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap {
+    width: min(920px, 100%); background: #fff; border: 1px solid var(--line);
+    border-radius: 18px; box-shadow: 0 18px 45px rgba(43, 58, 63, .08); overflow: hidden;
+  }
+  .stage { display: block; width: 100%; height: auto; background: #eaf4f7; }
+  @media (max-width: 620px) { body { padding: 8px; } .wrap { border-radius: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="stage" id="scene" viewBox="0 0 900 520" role="img"
+       aria-label="一只鹈鹕骑着自行车在公路上循环前进的二维动画">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e3f2f8"/>
+        <stop offset="100%" stop-color="#f8f5ec"/>
+      </linearGradient>
+      <g id="spokes" stroke="#9db1b4" stroke-width="1.6" stroke-linecap="round">
+        <line x1="-55" y1="0" x2="55" y2="0"/>
+        <line x1="-50.8" y1="-21" x2="50.8" y2="21"/>
+        <line x1="-38.9" y1="-38.9" x2="38.9" y2="38.9"/>
+        <line x1="-21" y1="-50.8" x2="21" y2="50.8"/>
+        <line x1="0" y1="-55" x2="0" y2="55"/>
+        <line x1="21" y1="-50.8" x2="-21" y2="50.8"/>
+        <line x1="38.9" y1="-38.9" x2="-38.9" y2="38.9"/>
+        <line x1="50.8" y1="-21" x2="-50.8" y2="21"/>
+      </g>
+    </defs>
+
+    <rect width="900" height="520" fill="url(#sky)"/>
+    <circle cx="770" cy="92" r="34" fill="#fce3ab" opacity=".75"/>
+    <g id="clouds" fill="#ffffff" opacity=".82">
+      <g id="cloud-1">
+        <ellipse cx="150" cy="96" rx="42" ry="16"/>
+        <ellipse cx="178" cy="86" rx="26" ry="19"/>
+        <ellipse cx="124" cy="89" rx="22" ry="14"/>
+      </g>
+      <g id="cloud-2">
+        <ellipse cx="520" cy="66" rx="32" ry="12"/>
+        <ellipse cx="542" cy="58" rx="20" ry="15"/>
+      </g>
+    </g>
+    <path d="M0 358 Q170 306 345 348 T700 336 T900 352 L900 402 L0 402 Z" fill="#ddebe0"/>
+    <rect x="0" y="400" width="900" height="120" fill="#efe6d8"/>
+    <line x1="0" y1="400" x2="900" y2="400" stroke="#cbbba3" stroke-width="3"/>
+    <g id="road-dashes" stroke="#d3c3aa" stroke-width="5" stroke-linecap="round">
+      <line x1="-90" y1="458" x2="-48" y2="458"/>
+      <line x1="0" y1="458" x2="42" y2="458"/>
+      <line x1="90" y1="458" x2="132" y2="458"/>
+      <line x1="180" y1="458" x2="222" y2="458"/>
+      <line x1="270" y1="458" x2="312" y2="458"/>
+      <line x1="360" y1="458" x2="402" y2="458"/>
+      <line x1="450" y1="458" x2="492" y2="458"/>
+      <line x1="540" y1="458" x2="582" y2="458"/>
+      <line x1="630" y1="458" x2="672" y2="458"/>
+      <line x1="720" y1="458" x2="762" y2="458"/>
+      <line x1="810" y1="458" x2="852" y2="458"/>
+      <line x1="900" y1="458" x2="942" y2="458"/>
+      <line x1="990" y1="458" x2="1032" y2="458"/>
+    </g>
+    <ellipse id="shadow" cx="430" cy="404" rx="185" ry="8" fill="#c9b99f" opacity=".45"/>
+
+    <g>
+      <circle cx="280" cy="338" r="62" fill="none" stroke="#2c3b40" stroke-width="8"/>
+      <circle cx="280" cy="338" r="54" fill="none" stroke="#9db1b4" stroke-width="2.5"/>
+      <g id="spokes-rear"><use href="#spokes" transform="translate(280 338)"/></g>
+      <circle cx="280" cy="338" r="6.5" fill="#2c3b40"/>
+    </g>
+    <g>
+      <circle cx="580" cy="338" r="62" fill="none" stroke="#2c3b40" stroke-width="8"/>
+      <circle cx="580" cy="338" r="54" fill="none" stroke="#9db1b4" stroke-width="2.5"/>
+      <g id="spokes-front"><use href="#spokes" transform="translate(580 338)"/></g>
+      <circle cx="580" cy="338" r="6.5" fill="#2c3b40"/>
+    </g>
+
+    <g id="far-leg" stroke="#c87024" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="far-thigh" stroke-width="12"/>
+      <path id="far-shin" stroke-width="10"/>
+      <ellipse id="far-foot" rx="11" ry="5" fill="#c87024" stroke="none"/>
+    </g>
+
+    <g stroke="#7d8b8e" stroke-width="2.4" stroke-dasharray="4 3">
+      <line x1="280" y1="329" x2="420" y2="332"/>
+      <line x1="280" y1="347" x2="420" y2="368"/>
+    </g>
+    <g fill="none" stroke="#2f7d7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M280 338 L382 256 L420 350 L280 338"/>
+      <path d="M382 256 L536 242 L552 288 L420 350"/>
+      <path d="M536 242 L552 288"/>
+      <path d="M552 288 L580 338" stroke="#2c3b40" stroke-width="7"/>
+      <path d="M536 242 L528 214"/>
+      <path d="M528 214 Q548 199 566 212" stroke="#2c3b40" stroke-width="7"/>
+    </g>
+    <path d="M352 246 Q374 238 396 246 Q392 253 374 253 Q356 253 352 246 Z" fill="#2c3b40"/>
+    <rect x="558" y="207" width="16" height="9" rx="4" fill="#2c3b40" transform="rotate(12 566 212)"/>
+    <g id="chainring" transform="rotate(0 420 350)">
+      <circle cx="420" cy="350" r="17" fill="#e9ece9" stroke="#2c3b40" stroke-width="3"/>
+      <line x1="420" y1="335" x2="420" y2="365" stroke="#2c3b40" stroke-width="2"/>
+      <line x1="405" y1="350" x2="435" y2="350" stroke="#2c3b40" stroke-width="2"/>
+    </g>
+
+    <g id="pelican-body">
+      <path d="M334 210 L292 192 L302 206 L286 211 L306 219 L328 224 Z"
+            fill="#f2efe5" stroke="#d9d4c6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M326 204 C326 166 360 148 400 156 C438 164 452 192 440 218
+               C428 240 382 242 350 228 C334 221 326 214 326 204 Z"
+            fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2"/>
+      <path d="M344 222 C372 238 420 237 438 216" fill="none" stroke="#eae6da" stroke-width="3" stroke-linecap="round"/>
+      <path d="M428 178 Q432 128 468 110" fill="none" stroke="#d9d4c6" stroke-width="29" stroke-linecap="round"/>
+      <path d="M428 178 Q432 128 468 110" fill="none" stroke="#fffdf7" stroke-width="25" stroke-linecap="round"/>
+      <circle cx="475" cy="105" r="22" fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2"/>
+      <path d="M462 86 Q455 77 449 78 M470 83 Q467 73 462 71 M478 83 Q479 74 476 70"
+            fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="483" cy="99" r="3.6" fill="#2b3a3f"/>
+      <circle cx="484.2" cy="97.8" r="1.2" fill="#ffffff"/>
+      <g id="pouch">
+        <path d="M492 113 Q508 158 545 158 Q575 156 589 119 Q545 116 492 113 Z"
+              fill="#f7b95a" stroke="#d97d22" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M508 128 Q535 146 568 134" fill="none" stroke="#e89c38" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <path d="M492 98 Q540 96 588 113 Q593 115 590 120 Q544 117 492 113 Z"
+            fill="#f5a03c" stroke="#d97d22" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="505" cy="104" r="1.5" fill="#c9711c"/>
+    </g>
+
+    <path id="wing" fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2" stroke-linejoin="round"/>
+    <g id="wing-feathers" stroke="#d9d4c6" stroke-width="2" stroke-linecap="round" fill="none"></g>
+
+    <line id="crank-far" x1="420" y1="350" stroke="#2c3b40" stroke-width="6" stroke-linecap="round"/>
+    <line id="crank-near" x1="420" y1="350" stroke="#2c3b40" stroke-width="6" stroke-linecap="round"/>
+    <rect id="pedal-far" width="22" height="6" rx="2" fill="#2c3b40"/>
+    <rect id="pedal-near" width="22" height="6" rx="2" fill="#2c3b40"/>
+
+    <g id="near-leg" stroke="#e8873a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="near-thigh" stroke-width="13"/>
+      <path id="near-shin" stroke-width="11"/>
+      <ellipse id="near-foot" rx="12" ry="5.5" fill="#e8873a" stroke="none"/>
+    </g>
+  </svg>
+</div>
+<script>
+/**
+ * 鹈鹕骑自行车 —— Open-video-show 场景示例。
+ * 唯一时间源是相位 phase（踩踏圈数）：render(phase) 是纯函数，
+ * 不依赖上一帧、不依赖 rAF，因此实时调速无缝、逐帧导出与预览完全一致。
+ */
+(function () {
+  'use strict'
+
+  const $ = (id) => document.getElementById(id)
+  const el = {
+    spokesRear: $('spokes-rear'), spokesFront: $('spokes-front'), chainring: $('chainring'),
+    road: $('road-dashes'), cloud1: $('cloud-1'), cloud2: $('cloud-2'), shadow: $('shadow'),
+    body: $('pelican-body'), pouch: $('pouch'), wing: $('wing'), wingFeathers: $('wing-feathers'),
+    crankFar: $('crank-far'), crankNear: $('crank-near'),
+    pedalFar: $('pedal-far'), pedalNear: $('pedal-near'),
+    farThigh: $('far-thigh'), farShin: $('far-shin'), farFoot: $('far-foot'),
+    nearThigh: $('near-thigh'), nearShin: $('near-shin'), nearFoot: $('near-foot'),
+  }
+
+  const CRANK = { x: 420, y: 350, r: 26 }
+  const L1 = 78, L2 = 82
+  const GRIP = { x: 560, y: 210 }
+  const mod = (x, period) => ((x % period) + period) % period
+
+  // 两节肢体逆向运动学：由髋部与脚踏位置求膝盖位置（膝盖朝前弯曲）
+  function solveKnee(hx, hy, fx, fy, l1, l2) {
+    const dx = fx - hx, dy = fy - hy
+    const raw = Math.hypot(dx, dy) || 1
+    const dist = Math.max(Math.abs(l1 - l2) + 0.01, Math.min(l1 + l2 - 0.01, raw))
+    const a = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
+    const h = Math.sqrt(Math.max(0, l1 * l1 - a * a))
+    const ux = dx / raw, uy = dy / raw
+    return { x: hx + a * ux + h * uy, y: hy + a * uy - h * ux }
+  }
+
+  function setLeg(thigh, shin, foot, hx, hy, fx, fy) {
+    const k = solveKnee(hx, hy, fx, fy, L1, L2)
+    thigh.setAttribute('d', `M${hx.toFixed(1)} ${hy.toFixed(1)} L${k.x.toFixed(1)} ${k.y.toFixed(1)}`)
+    shin.setAttribute('d', `M${k.x.toFixed(1)} ${k.y.toFixed(1)} L${fx.toFixed(1)} ${fy.toFixed(1)}`)
+    foot.setAttribute('cx', (fx + 2).toFixed(1))
+    foot.setAttribute('cy', (fy - 4).toFixed(1))
+  }
+
+  function render(phase) {
+    const turn = phase * 2 * Math.PI
+    const bob = 2.6 * Math.sin(2 * turn)
+    const hipX = 394, hipY = 228 + bob
+
+    const wheelDeg = mod(phase * 2, 1) * 360
+    el.spokesRear.setAttribute('transform', `rotate(${wheelDeg.toFixed(2)} 280 338)`)
+    el.spokesFront.setAttribute('transform', `rotate(${wheelDeg.toFixed(2)} 580 338)`)
+    el.chainring.setAttribute('transform', `rotate(${mod(phase, 1) * 360} 420 350)`)
+
+    const near = { x: CRANK.x + CRANK.r * Math.cos(turn), y: CRANK.y + CRANK.r * Math.sin(turn) }
+    const far = { x: CRANK.x - CRANK.r * Math.cos(turn), y: CRANK.y - CRANK.r * Math.sin(turn) }
+    el.crankNear.setAttribute('x2', near.x.toFixed(1)); el.crankNear.setAttribute('y2', near.y.toFixed(1))
+    el.crankFar.setAttribute('x2', far.x.toFixed(1));   el.crankFar.setAttribute('y2', far.y.toFixed(1))
+    el.pedalNear.setAttribute('x', (near.x - 11).toFixed(1)); el.pedalNear.setAttribute('y', (near.y - 3).toFixed(1))
+    el.pedalFar.setAttribute('x', (far.x - 11).toFixed(1));   el.pedalFar.setAttribute('y', (far.y - 3).toFixed(1))
+
+    setLeg(el.farThigh, el.farShin, el.farFoot, hipX - 5, hipY + 2, far.x, far.y)
+    setLeg(el.nearThigh, el.nearShin, el.nearFoot, hipX, hipY, near.x, near.y)
+
+    el.body.setAttribute('transform', `translate(0 ${bob.toFixed(2)})`)
+    el.pouch.setAttribute('transform', `rotate(${(3.2 * Math.sin(2 * turn - 0.9)).toFixed(2)} 492 113)`)
+    el.shadow.setAttribute('rx', (185 - bob * 1.5).toFixed(1))
+
+    const sx = 398, sy = 179 + bob, gx = GRIP.x, gy = GRIP.y
+    el.wing.setAttribute('d',
+      `M${sx - 4} ${(sy - 9).toFixed(1)} Q476 ${(145 + bob).toFixed(1)} ${gx + 4} ${gy - 6}` +
+      ` L${gx + 3} ${gy + 7} Q480 ${(188 + bob).toFixed(1)} ${sx + 2} ${(sy + 14).toFixed(1)}` +
+      ` Q${sx - 12} ${(sy + 2).toFixed(1)} ${sx - 4} ${(sy - 9).toFixed(1)} Z`)
+    el.wingFeathers.innerHTML =
+      `<path d="M${gx - 16} ${gy - 2} l-9 10"/>` +
+      `<path d="M${gx - 8} ${gy + 2} l-8 9"/>` +
+      `<path d="M${gx + 1} ${gy + 3} l-5 8"/>`
+
+    el.road.setAttribute('transform', `translate(${(-mod(phase * 180, 90)).toFixed(2)} 0)`)
+    el.cloud1.setAttribute('transform', `translate(${(-mod(phase * 6, 1000)).toFixed(2)} 0)`)
+    el.cloud2.setAttribute('transform', `translate(${(-mod(phase * 4 + 300, 1000)).toFixed(2)} 0)`)
+  }
+
+  window.__OVS = {
+    title: '鹈鹕骑自行车',
+    viewBox: '0 0 900 520',
+    loopCycles: 1,
+    rps: 0.75,
+    speed: 1,
+    render,
+  }
+})()
+
+</script>
+<script>
+/**
+ * Open-video-show 浏览器运行时（零依赖，可直接内联进任意单文件 HTML）。
+ *
+ * Show 契约：
+ *   window.__OVS = {
+ *     render(phase),          // 纯函数：仅由相位（周期数）决定画面，不得累积状态
+ *     loopCycles?: 1,         // 一个完整循环对应的相位圈数
+ *     rps?: 0.75,             // 1x 速度下每秒推进的相位圈数
+ *     speed?: 1,              // 初始预览倍率
+ *     title?: '...'           // 可选标题，用于默认控件
+ *   }
+ *
+ * 导出模式（?mode=export）：不启动 rAF、不显示控件，只暴露
+ * window.__OVS.renderAt(phase) 供 Playwright 逐帧精确注入相位。
+ */
+(function () {
+  'use strict'
+
+  var show = window.__OVS || window.__OWS || {}
+  if (typeof show.render !== 'function') {
+    console.error('[open-video-show] 未找到 window.__OVS.render(phase)，Show 契约不满足')
+    return
+  }
+
+  var params = new URLSearchParams(window.location.search)
+  var exportMode = params.get('mode') === 'export' || window.__OVS_EXPORT__ === true
+  if (params.has('speed')) {
+    var qsSpeed = parseFloat(params.get('speed'))
+    if (isFinite(qsSpeed)) show.speed = qsSpeed
+  }
+
+  var BASE_RPS = typeof show.rps === 'number' && isFinite(show.rps) ? show.rps : 0.75
+  var phase = 0
+  var speed = typeof show.speed === 'number' && isFinite(show.speed) ? show.speed : 1
+  var playing = !exportMode
+  var lastTime = performance.now()
+
+  function renderAt(p) {
+    phase = p
+    show.render(p)
+  }
+
+  window.__OVS = show
+  window.__OVS.renderAt = renderAt
+  window.__OVS.getPhase = function () { return phase }
+  window.__OVS.getSpeed = function () { return speed }
+  window.__OVS.isPlaying = function () { return playing }
+
+  renderAt(0)
+  window.__OVS_READY = true
+
+  if (exportMode) {
+    var existing = document.getElementById('ovs-controls')
+    if (existing) existing.style.display = 'none'
+    return
+  }
+
+  // ── 实时预览控件（仅当 Show 未自带控件且未显式关闭时注入）──────────────
+  if (document.getElementById('ovs-controls') || document.body.dataset.ovsControls === 'false') {
+    startClock()
+    return
+  }
+
+  var style = document.createElement('style')
+  style.textContent = [
+    '#ovs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;',
+    'padding:16px 24px;border-top:1px solid #e2ded4;background:#fff;color:#2b3a3f;',
+    'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}',
+    '#ovs-controls .ovs-btns{display:flex;gap:10px}',
+    '#ovs-controls button{display:inline-flex;align-items:center;gap:7px;min-width:92px;padding:9px 16px;',
+    'border:1px solid #e2ded4;border-radius:10px;background:#faf9f6;color:#2b3a3f;font:inherit;',
+    'font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}',
+    '#ovs-controls button:hover{background:#f0efea}',
+    '#ovs-controls button.ovs-active{background:#2f7d7a;border-color:#2f7d7a;color:#fff}',
+    '#ovs-controls button.ovs-active:hover{background:#266a67}',
+    '#ovs-controls .ovs-speed{display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:200px}',
+    '#ovs-controls label{font-size:14px;font-weight:600;white-space:nowrap}',
+    '#ovs-controls input[type=range]{flex:1;min-width:100px;accent-color:#2f7d7a;cursor:pointer}',
+    '#ovs-controls .ovs-value{min-width:54px;text-align:center;padding:4px 8px;border-radius:7px;',
+    'background:#e3f1ef;color:#2f7d7a;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}',
+    '#ovs-controls .ovs-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#6f7e82}',
+    '#ovs-controls .ovs-dot{width:8px;height:8px;border-radius:50%;background:#2f7d7a}',
+    '#ovs-controls .ovs-dot.ovs-paused{background:#b9b2a4}',
+    '@media(max-width:620px){#ovs-controls{padding:14px 16px}#ovs-controls .ovs-btns{width:100%}',
+    '#ovs-controls button{flex:1;min-width:0}}',
+  ].join('')
+  document.head.appendChild(style)
+
+  var panel = document.createElement('div')
+  panel.id = 'ovs-controls'
+  panel.innerHTML = [
+    '<div class="ovs-btns">',
+    '<button type="button" data-ovs="play" aria-pressed="true"><span>▶</span>播放</button>',
+    '<button type="button" data-ovs="pause" aria-pressed="false"><span>⏸</span>暂停</button>',
+    '<button type="button" data-ovs="restart"><span>↺</span>重新开始</button>',
+    '</div>',
+    '<div class="ovs-speed">',
+    '<label for="ovs-speed-range">速度</label>',
+    '<input id="ovs-speed-range" type="range" min="0.25" max="2.5" step="0.05" value="' + speed + '">',
+    '<span class="ovs-value">' + speed.toFixed(2) + '×</span>',
+    '</div>',
+    '<div class="ovs-status"><span class="ovs-dot"></span><span class="ovs-status-text">骑行中</span></div>',
+  ].join('')
+  var host = document.body.querySelector('.wrap') || document.body
+  host.appendChild(panel)
+
+  var btnPlay = panel.querySelector('[data-ovs="play"]')
+  var btnPause = panel.querySelector('[data-ovs="pause"]')
+  var btnRestart = panel.querySelector('[data-ovs="restart"]')
+  var range = panel.querySelector('#ovs-speed-range')
+  var value = panel.querySelector('.ovs-value')
+  var dot = panel.querySelector('.ovs-dot')
+  var status = panel.querySelector('.ovs-status-text')
+
+  function syncUI() {
+    btnPlay.classList.toggle('ovs-active', playing)
+    btnPause.classList.toggle('ovs-active', !playing)
+    btnPlay.setAttribute('aria-pressed', String(playing))
+    btnPause.setAttribute('aria-pressed', String(!playing))
+    value.textContent = speed.toFixed(2) + '×'
+    dot.classList.toggle('ovs-paused', !playing)
+    status.textContent = playing ? '播放中' : '已暂停'
+  }
+
+  btnPlay.addEventListener('click', function () { playing = true; lastTime = performance.now(); syncUI() })
+  btnPause.addEventListener('click', function () { playing = false; syncUI() })
+  btnRestart.addEventListener('click', function () {
+    phase = 0; playing = true; lastTime = performance.now(); renderAt(0); syncUI()
+  })
+  range.addEventListener('input', function (e) {
+    speed = parseFloat(e.target.value)
+    syncUI() // 只改增量，不动 phase，调速无缝
+  })
+  document.addEventListener('keydown', function (e) {
+    if (e.target === range) return
+    if (e.code === 'Space') {
+      e.preventDefault()
+      playing = !playing
+      lastTime = performance.now()
+      syncUI()
+    } else if (e.key === 'r' || e.key === 'R') {
+      btnRestart.click()
+    }
+  })
+
+  syncUI()
+  startClock()
+
+  function startClock() {
+    function frame(now) {
+      var dt = Math.min((now - lastTime) / 1000, 0.05) // 切回标签页时不跳帧
+      lastTime = now
+      if (playing) {
+        renderAt(phase + dt * BASE_RPS * speed)
+      }
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  }
+})()
+
+</script>
+</body>
+</html>

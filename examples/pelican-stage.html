@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open-video-show · 鹈鹕骑自行车</title>
+<style>
+  :root { --bg: #f4f1ea; --line: #e2ded4; --ink: #2b3a3f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap {
+    width: min(920px, 100%); background: #fff; border: 1px solid var(--line);
+    border-radius: 18px; box-shadow: 0 18px 45px rgba(43, 58, 63, .08); overflow: hidden;
+  }
+  .stage { display: block; width: 100%; height: auto; background: #eaf4f7; }
+  @media (max-width: 620px) { body { padding: 8px; } .wrap { border-radius: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="stage" id="scene" viewBox="0 0 900 520" role="img"
+       aria-label="一只鹈鹕骑着自行车在公路上循环前进的二维动画">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e3f2f8"/>
+        <stop offset="100%" stop-color="#f8f5ec"/>
+      </linearGradient>
+      <g id="spokes" stroke="#9db1b4" stroke-width="1.6" stroke-linecap="round">
+        <line x1="-55" y1="0" x2="55" y2="0"/>
+        <line x1="-50.8" y1="-21" x2="50.8" y2="21"/>
+        <line x1="-38.9" y1="-38.9" x2="38.9" y2="38.9"/>
+        <line x1="-21" y1="-50.8" x2="21" y2="50.8"/>
+        <line x1="0" y1="-55" x2="0" y2="55"/>
+        <line x1="21" y1="-50.8" x2="-21" y2="50.8"/>
+        <line x1="38.9" y1="-38.9" x2="-38.9" y2="38.9"/>
+        <line x1="50.8" y1="-21" x2="-50.8" y2="21"/>
+      </g>
+    </defs>
+
+    <rect width="900" height="520" fill="url(#sky)"/>
+    <circle cx="770" cy="92" r="34" fill="#fce3ab" opacity=".75"/>
+    <g id="clouds" fill="#ffffff" opacity=".82">
+      <g id="cloud-1">
+        <ellipse cx="150" cy="96" rx="42" ry="16"/>
+        <ellipse cx="178" cy="86" rx="26" ry="19"/>
+        <ellipse cx="124" cy="89" rx="22" ry="14"/>
+      </g>
+      <g id="cloud-2">
+        <ellipse cx="520" cy="66" rx="32" ry="12"/>
+        <ellipse cx="542" cy="58" rx="20" ry="15"/>
+      </g>
+    </g>
+    <path d="M0 358 Q170 306 345 348 T700 336 T900 352 L900 402 L0 402 Z" fill="#ddebe0"/>
+    <rect x="0" y="400" width="900" height="120" fill="#efe6d8"/>
+    <line x1="0" y1="400" x2="900" y2="400" stroke="#cbbba3" stroke-width="3"/>
+    <g id="road-dashes" stroke="#d3c3aa" stroke-width="5" stroke-linecap="round">
+      <line x1="-90" y1="458" x2="-48" y2="458"/>
+      <line x1="0" y1="458" x2="42" y2="458"/>
+      <line x1="90" y1="458" x2="132" y2="458"/>
+      <line x1="180" y1="458" x2="222" y2="458"/>
+      <line x1="270" y1="458" x2="312" y2="458"/>
+      <line x1="360" y1="458" x2="402" y2="458"/>
+      <line x1="450" y1="458" x2="492" y2="458"/>
+      <line x1="540" y1="458" x2="582" y2="458"/>
+      <line x1="630" y1="458" x2="672" y2="458"/>
+      <line x1="720" y1="458" x2="762" y2="458"/>
+      <line x1="810" y1="458" x2="852" y2="458"/>
+      <line x1="900" y1="458" x2="942" y2="458"/>
+      <line x1="990" y1="458" x2="1032" y2="458"/>
+    </g>
+    <ellipse id="shadow" cx="430" cy="404" rx="185" ry="8" fill="#c9b99f" opacity=".45"/>
+
+    <g>
+      <circle cx="280" cy="338" r="62" fill="none" stroke="#2c3b40" stroke-width="8"/>
+      <circle cx="280" cy="338" r="54" fill="none" stroke="#9db1b4" stroke-width="2.5"/>
+      <g id="spokes-rear"><use href="#spokes" transform="translate(280 338)"/></g>
+      <circle cx="280" cy="338" r="6.5" fill="#2c3b40"/>
+    </g>
+    <g>
+      <circle cx="580" cy="338" r="62" fill="none" stroke="#2c3b40" stroke-width="8"/>
+      <circle cx="580" cy="338" r="54" fill="none" stroke="#9db1b4" stroke-width="2.5"/>
+      <g id="spokes-front"><use href="#spokes" transform="translate(580 338)"/></g>
+      <circle cx="580" cy="338" r="6.5" fill="#2c3b40"/>
+    </g>
+
+    <g id="far-leg" stroke="#c87024" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="far-thigh" stroke-width="12"/>
+      <path id="far-shin" stroke-width="10"/>
+      <ellipse id="far-foot" rx="11" ry="5" fill="#c87024" stroke="none"/>
+    </g>
+
+    <g stroke="#7d8b8e" stroke-width="2.4" stroke-dasharray="4 3">
+      <line x1="280" y1="329" x2="420" y2="332"/>
+      <line x1="280" y1="347" x2="420" y2="368"/>
+    </g>
+    <g fill="none" stroke="#2f7d7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M280 338 L382 256 L420 350 L280 338"/>
+      <path d="M382 256 L536 242 L552 288 L420 350"/>
+      <path d="M536 242 L552 288"/>
+      <path d="M552 288 L580 338" stroke="#2c3b40" stroke-width="7"/>
+      <path d="M536 242 L528 214"/>
+      <path d="M528 214 Q548 199 566 212" stroke="#2c3b40" stroke-width="7"/>
+    </g>
+    <path d="M352 246 Q374 238 396 246 Q392 253 374 253 Q356 253 352 246 Z" fill="#2c3b40"/>
+    <rect x="558" y="207" width="16" height="9" rx="4" fill="#2c3b40" transform="rotate(12 566 212)"/>
+    <g id="chainring" transform="rotate(0 420 350)">
+      <circle cx="420" cy="350" r="17" fill="#e9ece9" stroke="#2c3b40" stroke-width="3"/>
+      <line x1="420" y1="335" x2="420" y2="365" stroke="#2c3b40" stroke-width="2"/>
+      <line x1="405" y1="350" x2="435" y2="350" stroke="#2c3b40" stroke-width="2"/>
+    </g>
+
+    <g id="pelican-body">
+      <path d="M334 210 L292 192 L302 206 L286 211 L306 219 L328 224 Z"
+            fill="#f2efe5" stroke="#d9d4c6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M326 204 C326 166 360 148 400 156 C438 164 452 192 440 218
+               C428 240 382 242 350 228 C334 221 326 214 326 204 Z"
+            fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2"/>
+      <path d="M344 222 C372 238 420 237 438 216" fill="none" stroke="#eae6da" stroke-width="3" stroke-linecap="round"/>
+      <path d="M428 178 Q432 128 468 110" fill="none" stroke="#d9d4c6" stroke-width="29" stroke-linecap="round"/>
+      <path d="M428 178 Q432 128 468 110" fill="none" stroke="#fffdf7" stroke-width="25" stroke-linecap="round"/>
+      <circle cx="475" cy="105" r="22" fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2"/>
+      <path d="M462 86 Q455 77 449 78 M470 83 Q467 73 462 71 M478 83 Q479 74 476 70"
+            fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="483" cy="99" r="3.6" fill="#2b3a3f"/>
+      <circle cx="484.2" cy="97.8" r="1.2" fill="#ffffff"/>
+      <g id="pouch">
+        <path d="M492 113 Q508 158 545 158 Q575 156 589 119 Q545 116 492 113 Z"
+              fill="#f7b95a" stroke="#d97d22" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M508 128 Q535 146 568 134" fill="none" stroke="#e89c38" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <path d="M492 98 Q540 96 588 113 Q593 115 590 120 Q544 117 492 113 Z"
+            fill="#f5a03c" stroke="#d97d22" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="505" cy="104" r="1.5" fill="#c9711c"/>
+    </g>
+
+    <path id="wing" fill="#fffdf7" stroke="#d9d4c6" stroke-width="2.2" stroke-linejoin="round"/>
+    <g id="wing-feathers" stroke="#d9d4c6" stroke-width="2" stroke-linecap="round" fill="none"></g>
+
+    <line id="crank-far" x1="420" y1="350" stroke="#2c3b40" stroke-width="6" stroke-linecap="round"/>
+    <line id="crank-near" x1="420" y1="350" stroke="#2c3b40" stroke-width="6" stroke-linecap="round"/>
+    <rect id="pedal-far" width="22" height="6" rx="2" fill="#2c3b40"/>
+    <rect id="pedal-near" width="22" height="6" rx="2" fill="#2c3b40"/>
+
+    <g id="near-leg" stroke="#e8873a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="near-thigh" stroke-width="13"/>
+      <path id="near-shin" stroke-width="11"/>
+      <ellipse id="near-foot" rx="12" ry="5.5" fill="#e8873a" stroke="none"/>
+    </g>
+  </svg>
+</div>
+<!-- OVS_SCENE -->
+<!-- OVS_RUNTIME -->
+</body>
+</html>
